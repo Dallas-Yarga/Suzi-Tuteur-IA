@@ -1,0 +1,505 @@
+/* MathTuteur IA - Style minimaliste type DeepSeek */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-main: #212121;
+    --bg-sidebar: #171717;
+    --bg-input: #2f2f2f;
+    --bg-hover: #3a3a3a;
+    --text-primary: #ececec;
+    --text-secondary: #9a9a9a;
+    --text-muted: #6b6b6b;
+    --border: #3a3a3a;
+    --accent: #10a37f;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Layout */
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: var(--bg-sidebar);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+}
+
+.logo {
+    font-size: 1.5rem;
+}
+
+.logo-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.new-chat-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.new-chat-btn:hover {
+    background: var(--bg-hover);
+}
+
+.new-chat-btn span {
+    font-size: 1.2rem;
+}
+
+.level-section {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.section-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.level-select {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.level-select:focus {
+    border-color: var(--accent);
+}
+
+.level-select option {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Main Area */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Chat Container */
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.chat-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+/* Welcome Screen */
+.welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    gap: 16px;
+}
+
+.welcome-icon {
+    font-size: 4rem;
+    margin-bottom: 8px;
+}
+
+.welcome h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.welcome p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 24px;
+    max-width: 600px;
+}
+
+.suggestion {
+    padding: 12px 18px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.suggestion:hover {
+    background: var(--bg-hover);
+    border-color: var(--text-muted);
+}
+
+/* Messages */
+.message {
+    display: flex;
+    gap: 16px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.message:last-child {
+    border-bottom: none;
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    background: var(--bg-input);
+}
+
+.message.user .avatar {
+    background: var(--accent);
+}
+
+.content {
+    flex: 1;
+    max-width: 80%;
+}
+
+.message.user .content {
+    text-align: right;
+}
+
+.niveau-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 3px 8px;
+    background: var(--accent);
+    color: white;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.text {
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.message.user .text {
+    background: var(--bg-input);
+    padding: 12px 16px;
+    border-radius: 18px;
+    display: inline-block;
+    text-align: left;
+}
+
+/* Typing indicator */
+.typing {
+    display: flex;
+    gap: 4px;
+    padding: 12px 0;
+}
+
+.typing span {
+    width: 8px;
+    height: 8px;
+    background: var(--text-muted);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out;
+}
+
+.typing span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+    }
+
+    30% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Input Area */
+.input-container {
+    padding: 16px 24px 24px;
+}
+
+.input-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: border-color 0.2s;
+}
+
+.input-form:focus-within {
+    border-color: var(--accent);
+}
+
+.input-field {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: none;
+    line-height: 1.5;
+    max-height: 200px;
+}
+
+.input-field::placeholder {
+    color: var(--text-muted);
+}
+
+.send-btn {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+}
+
+.send-btn:hover {
+    opacity: 0.9;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .chat-container {
+        padding: 16px;
+    }
+
+    .message {
+        padding: 16px 0;
+    }
+
+    .content {
+        max-width: 90%;
+    }
+}
+
+/* LaTeX & Markdown Styling */
+.text mjx-container {
+    display: inline-block;
+    margin: 0.2em 0;
+}
+
+.text mjx-container[display="true"] {
+    display: block;
+    margin: 1em 0;
+    text-align: center;
+}
+
+/* Code blocks from Markdown */
+.text pre {
+    background: var(--bg-input);
+    padding: 12px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 8px 0;
+}
+
+.text code {
+    background: var(--bg-input);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+}
+
+.text pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* Strong and emphasis from Markdown */
+.text strong {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.text em {
+    font-style: italic;
+}
+
+/* Lists from Markdown */
+.text ul,
+.text ol {
+    margin: 8px 0;
+    padding-left: 24px;
+}
+
+.text li {
+    margin: 4px 0;
+    line-height: 1.6;
+}
+
+/* Blockquotes from Markdown */
+.text blockquote {
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    margin: 8px 0;
+    color: var(--text-secondary);
+}
+
+/* Headers from Markdown */
+.text h1,
+.text h2,
+.text h3,
+.text h4 {
+    margin: 12px 0 8px;
+    font-weight: 600;
+}
+
+.text h1 {
+    font-size: 1.5em;
+}
+
+.text h2 {
+    font-size: 1.3em;
+}
+
+.text h3 {
+    font-size: 1.1em;
+}
+
+/* Horizontal rules */
+.text hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+}
+
+/* Links */
+.text a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.text a:hover {
+    text-decoration: underline;
+}
+
+/* Tables */
+.text table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.text th,
+.text td {
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.text th {
+    background: var(--bg-input);
+    font-weight: 600;
+}
+
+/* Paragraphs spacing */
+.text p {
+    margin: 8px 0;
+}

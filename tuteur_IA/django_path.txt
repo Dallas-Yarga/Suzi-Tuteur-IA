@@ -1,0 +1,1 @@
+C:\Users\INSPIRON\AppData\Roaming\Python\Python314\site-packages\django

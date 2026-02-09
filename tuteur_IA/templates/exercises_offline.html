@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suzi - Mode Exercices</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --slate-950: #020617;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --blue-500: #3b82f6;
+            --blue-600: #2563eb;
+            --green-500: #22c55e;
+            --green-400: #4ade80;
+            --red-500: #ef4444;
+            --purple-500: #a855f7;
+            --yellow-500: #eab308;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-900) 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 16px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .back-btn {
+            background: var(--slate-800);
+            border: 1px solid var(--slate-700);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--slate-700);
+        }
+
+        .level-badge {
+            background: linear-gradient(135deg, var(--blue-600), var(--purple-500));
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(234, 179, 8, 0.1);
+            padding: 10px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(234, 179, 8, 0.2);
+            color: var(--yellow-500);
+            font-weight: 600;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 16px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--slate-400);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--slate-800);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue-500), var(--purple-500));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        /* Category Selection */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .category-card {
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover {
+            background: rgba(30, 41, 59, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .category-card.active {
+            border-color: var(--blue-500);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .category-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* Exercise Card */
+        .exercise-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .visual-display {
+            background: var(--slate-800);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            font-family: 'Monaco', 'Consolas', monospace;
+            white-space: pre-line;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: var(--slate-800);
+            border: 2px solid var(--slate-700);
+            color: white;
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(.disabled) {
+            background: var(--slate-700);
+            border-color: var(--blue-500);
+            transform: scale(1.02);
+        }
+
+        .option-btn.correct {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: var(--green-500);
+            color: var(--green-400);
+        }
+
+        .option-btn.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: var(--red-500);
+            color: var(--red-500);
+        }
+
+        .option-btn.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Feedback */
+        .feedback {
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .feedback.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .explanation {
+            color: var(--slate-300);
+            line-height: 1.5;
+        }
+
+        /* Next Button */
+        .next-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--blue-600), var(--purple-500));
+            border: none;
+            color: white;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .next-btn.show {
+            display: block;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Session Complete */
+        .session-complete {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .session-complete.show {
+            display: block;
+        }
+
+        .trophy-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+        }
+
+        .complete-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .complete-stats {
+            color: var(--slate-400);
+            font-size: 18px;
+            margin-bottom: 32px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, var(--green-500), var(--blue-500));
+            border: none;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--slate-400);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--slate-700);
+            border-top-color: var(--blue-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Subject Tabs */
+        .subject-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .subject-tab {
+            flex: 1;
+            padding: 14px;
+            background: var(--slate-800);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            color: var(--slate-400);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .subject-tab.active {
+            background: rgba(59, 130, 246, 0.1);
+            border-color: var(--blue-500);
+            color: white;
+        }
+
+        .subject-tab:hover:not(.active) {
+            background: var(--slate-700);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="goBack()">← Retour</button>
+                <span class="level-badge" id="levelBadge">CE2</span>
+            </div>
+            <div class="score-display">
+                <span>⭐</span>
+                <span id="scoreDisplay">0</span>
+            </div>
+        </header>
+
+        <!-- Progress -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span>Session en cours</span>
+                <span id="progressText">0/10</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Subject Selection -->
+        <div class="subject-tabs">
+            <button class="subject-tab active" data-subject="maths" onclick="selectSubject('maths')">📐 Maths</button>
+            <button class="subject-tab" data-subject="francais" onclick="selectSubject('francais')">📚 Français</button>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="category-grid" id="categoryGrid">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Exercise Area -->
+        <div id="exerciseArea">
+            <div class="loading" id="loadingIndicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Chargement de l'exercice...</p>
+            </div>
+
+            <div class="exercise-card" id="exerciseCard" style="display: none;">
+                <div class="question-text" id="questionText"></div>
+                <div class="visual-display" id="visualDisplay"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+
+                <div class="feedback" id="feedback">
+                    <div class="feedback-title" id="feedbackTitle"></div>
+                    <div class="explanation" id="explanation"></div>
+                </div>
+
+                <button class="next-btn" id="nextBtn" onclick="loadNextExercise()">
+                    Exercice Suivant →
+                </button>
+            </div>
+        </div>
+
+        <!-- Session Complete -->
+        <div class="session-complete" id="sessionComplete">
+            <div class="trophy-icon">🏆</div>
+            <h2 class="complete-title">Session Terminée !</h2>
+            <p class="complete-stats" id="completeStats">Tu as répondu correctement à X/10 questions</p>
+            <button class="restart-btn" onclick="restartSession()">Nouvelle Session 🚀</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const SESSION_LENGTH = 10;
+        let currentLevel = 'CE2';
+        let currentSubject = 'maths';
+        let currentCategory = null;
+        let currentExercise = null;
+        let sessionProgress = 0;
+        let correctCount = 0;
+        let totalScore = 0;
+        let isAnswerLocked = false;
+
+        // Category definitions
+        const CATEGORIES = {
+            maths: {
+                CE2: [
+                    { id: 'multiplication', name: 'Multiplication', icon: '✖️' },
+                    { id: 'division', name: 'Division', icon: '➗' },
+                    { id: 'probleme', name: 'Problèmes', icon: '📝' }
+                ],
+                CM1: [
+                    { id: 'fractions', name: 'Fractions', icon: '½' },
+                    { id: 'decimaux', name: 'Décimaux', icon: '0.5' },
+                    { id: 'probleme', name: 'Problèmes', icon: '📝' }
+                ],
+                CM2: [
+                    { id: 'fractions', name: 'Fractions', icon: '½' },
+                    { id: 'decimaux', name: 'Décimaux', icon: '0.5' },
+                    { id: 'probleme', name: 'Problèmes', icon: '📝' }
+                ],
+                '6eme': [
+                    { id: 'equations', name: 'Équations', icon: '🔢' },
+                    { id: 'proportionnalite', name: 'Proportionnalité', icon: '⚖️' },
+                    { id: 'geometrie', name: 'Géométrie', icon: '📐' }
+                ],
+                '5eme': [
+                    { id: 'equations', name: 'Équations', icon: '🔢' },
+                    { id: 'proportionnalite', name: 'Proportionnalité', icon: '⚖️' },
+                    { id: 'geometrie', name: 'Géométrie', icon: '📐' }
+                ],
+                '4eme': [
+                    { id: 'equations', name: 'Équations', icon: '🔢' },
+                    { id: 'puissances', name: 'Puissances', icon: 'x²' },
+                    { id: 'geometrie', name: 'Pythagore', icon: '📐' }
+                ],
+                '3eme': [
+                    { id: 'equations', name: 'Équations', icon: '🔢' },
+                    { id: 'puissances', name: 'Puissances', icon: 'x²' },
+                    { id: 'geometrie', name: 'Pythagore', icon: '📐' }
+                ],
+                '2nde': [
+                    { id: 'fonctions', name: 'Fonctions', icon: 'f(x)' },
+                    { id: 'probabilites', name: 'Probabilités', icon: '🎲' },
+                    { id: 'equations', name: 'Équations', icon: '🔢' }
+                ],
+                '1ere': [
+                    { id: 'fonctions', name: 'Fonctions', icon: 'f(x)' },
+                    { id: 'derivees', name: 'Dérivées', icon: "f'" },
+                    { id: 'probabilites', name: 'Probabilités', icon: '🎲' }
+                ],
+                'Tle': [
+                    { id: 'derivees', name: 'Dérivées', icon: "f'" },
+                    { id: 'suites', name: 'Suites', icon: 'uₙ' },
+                    { id: 'probabilites', name: 'Probabilités', icon: '🎲' }
+                ]
+            },
+            francais: {
+                default: [
+                    { id: 'conjugaison', name: 'Conjugaison', icon: '📖' },
+                    { id: 'grammaire', name: 'Grammaire', icon: '✍️' },
+                    { id: 'vocabulaire', name: 'Vocabulaire', icon: '🔤' }
+                ]
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get level from URL params or localStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            currentLevel = urlParams.get('level') || localStorage.getItem('studentLevel') || 'CE2';
+            document.getElementById('levelBadge').textContent = currentLevel;
+
+            // Load saved score
+            totalScore = parseInt(localStorage.getItem('offlineScore') || '0');
+            document.getElementById('scoreDisplay').textContent = totalScore;
+
+            renderCategories();
+        });
+
+        function selectSubject(subject) {
+            currentSubject = subject;
+            document.querySelectorAll('.subject-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.subject === subject);
+            });
+            renderCategories();
+        }
+
+        function renderCategories() {
+            const grid = document.getElementById('categoryGrid');
+            let categories;
+
+            if (currentSubject === 'maths') {
+                categories = CATEGORIES.maths[currentLevel] || CATEGORIES.maths['CE2'];
+            } else {
+                categories = CATEGORIES.francais.default;
+            }
+
+            grid.innerHTML = categories.map(cat => `
+                <div class="category-card ${currentCategory === cat.id ? 'active' : ''}" 
+                     onclick="selectCategory('${cat.id}')">
+                    <div class="category-icon">${cat.icon}</div>
+                    <div class="category-name">${cat.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectCategory(categoryId) {
+            currentCategory = categoryId;
+            renderCategories();
+            startSession();
+        }
+
+        async function startSession() {
+            sessionProgress = 0;
+            correctCount = 0;
+            isAnswerLocked = false;
+
+            document.getElementById('sessionComplete').classList.remove('show');
+            document.getElementById('exerciseCard').style.display = 'block';
+
+            await loadExercise();
+        }
+
+        async function loadExercise() {
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('exerciseCard').style.display = 'none';
+            document.getElementById('feedback').classList.remove('show', 'correct', 'incorrect');
+            document.getElementById('nextBtn').classList.remove('show');
+            isAnswerLocked = false;
+
+            try {
+                // Try to fetch from API first
+                const response = await fetch(`/cp/offline/${currentLevel}/${currentCategory}/`);
+                const data = await response.json();
+
+                if (data.success) {
+                    currentExercise = data.exercise;
+                    renderExercise();
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (error) {
+                console.error('API Error, using fallback:', error);
+                // Fallback: generate locally (for true offline mode)
+                currentExercise = generateLocalExercise();
+                renderExercise();
+            }
+        }
+
+        function generateLocalExercise() {
+            // Simple local fallback for complete offline
+            const a = Math.floor(Math.random() * 10) + 2;
+            const b = Math.floor(Math.random() * 10) + 2;
+            const correct = a * b;
+            const options = [correct];
+            while (options.length < 4) {
+                const wrong = correct + Math.floor(Math.random() * 21) - 10;
+                if (wrong !== correct && wrong > 0 && !options.includes(wrong)) {
+                    options.push(wrong);
+                }
+            }
+            options.sort(() => Math.random() - 0.5);
+
+            return {
+                type: 'qcm',
+                question: `Combien font ${a} × ${b} ?`,
+                visual: `${a} × ${b} = ?`,
+                options: options,
+                correct: correct,
+                explanation: `${a} × ${b} = ${correct}`
+            };
+        }
+
+        function renderExercise() {
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('exerciseCard').style.display = 'block';
+
+            document.getElementById('questionText').textContent = currentExercise.question;
+            document.getElementById('visualDisplay').textContent = currentExercise.visual || '';
+
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = currentExercise.options.map((opt, i) => `
+                <button class="option-btn" data-value="${opt}" onclick="checkAnswer(this, '${opt}')">
+                    ${opt}
+                </button>
+            `).join('');
+
+            updateProgress();
+        }
+
+        function checkAnswer(button, answer) {
+            if (isAnswerLocked) return;
+            isAnswerLocked = true;
+
+            const correct = String(currentExercise.correct);
+            const isCorrect = String(answer) === correct;
+
+            // Disable all buttons
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.add('disabled');
+                if (String(btn.dataset.value) === correct) {
+                    btn.classList.add('correct');
+                }
+            });
+
+            if (!isCorrect) {
+                button.classList.add('incorrect');
+            }
+
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const explanation = document.getElementById('explanation');
+
+            feedback.classList.remove('correct', 'incorrect');
+            feedback.classList.add('show', isCorrect ? 'correct' : 'incorrect');
+            feedbackTitle.textContent = isCorrect ? '✅ Bravo !' : '❌ Pas tout à fait...';
+            explanation.textContent = currentExercise.explanation || '';
+
+            if (isCorrect) {
+                correctCount++;
+                totalScore += 10;
+                document.getElementById('scoreDisplay').textContent = totalScore;
+                localStorage.setItem('offlineScore', totalScore);
+            }
+
+            sessionProgress++;
+            updateProgress();
+
+            // Show next button
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function loadNextExercise() {
+            if (sessionProgress >= SESSION_LENGTH) {
+                showSessionComplete();
+            } else {
+                loadExercise();
+            }
+        }
+
+        function updateProgress() {
+            document.getElementById('progressText').textContent = `${sessionProgress}/${SESSION_LENGTH}`;
+            document.getElementById('progressFill').style.width = `${(sessionProgress / SESSION_LENGTH) * 100}%`;
+        }
+
+        function showSessionComplete() {
+            document.getElementById('exerciseCard').style.display = 'none';
+            document.getElementById('completeStats').textContent =
+                `Tu as répondu correctement à ${correctCount}/${SESSION_LENGTH} questions`;
+            document.getElementById('sessionComplete').classList.add('show');
+        }
+
+        function restartSession() {
+            startSession();
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+</body>
+
+</html>

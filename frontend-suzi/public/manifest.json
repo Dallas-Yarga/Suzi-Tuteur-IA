@@ -1,0 +1,31 @@
+{
+    "name": "Suzi Tuteur IA",
+    "short_name": "Suzi",
+    "description": "Ton tuteur intelligent pour apprendre les maths et le français",
+    "theme_color": "#0f172a",
+    "background_color": "#0f172a",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "scope": "/",
+    "start_url": "/",
+    "icons": [
+        {
+            "src": "/suzi.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/suzi.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": [
+        "education",
+        "kids"
+    ],
+    "lang": "fr",
+    "dir": "ltr"
+}

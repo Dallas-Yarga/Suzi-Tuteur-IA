@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuteur Intelligent - Test API</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .login-section {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .login-section input {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            width: 200px;
+        }
+
+        .login-section input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff, #0091ff);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00c853, #00e676);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ff9800, #ffc107);
+            color: #1a1a2e;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 span {
+            font-size: 1.8rem;
+        }
+
+        .api-result {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-box .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00d4ff;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .badge-item {
+            background: rgba(123, 44, 191, 0.2);
+            padding: 10px 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-item.common {
+            background: rgba(156, 163, 175, 0.2);
+        }
+
+        .badge-item.rare {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .badge-item.epic {
+            background: rgba(139, 92, 246, 0.2);
+        }
+
+        .badge-item.legendary {
+            background: rgba(245, 158, 11, 0.2);
+        }
+
+        .exercise-card {
+            background: rgba(0, 200, 83, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .exercise-card .question {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .exercise-card .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .exercise-card .option-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .exercise-card .option-btn:hover {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+        }
+
+        .exercise-card .option-btn.correct {
+            background: rgba(0, 200, 83, 0.4);
+            border-color: #00c853;
+        }
+
+        .exercise-card .option-btn.wrong {
+            background: rgba(244, 67, 54, 0.4);
+            border-color: #f44336;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .leaderboard-item .rank {
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 40px;
+            text-align: center;
+        }
+
+        .leaderboard-item .rank.gold {
+            color: #ffd700;
+        }
+
+        .leaderboard-item .rank.silver {
+            color: #c0c0c0;
+        }
+
+        .leaderboard-item .rank.bronze {
+            color: #cd7f32;
+        }
+
+        #status-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 10px 20px;
+            background: rgba(0, 200, 83, 0.9);
+            color: white;
+            text-align: center;
+            transform: translateY(-100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+        }
+
+        #status-bar.show {
+            transform: translateY(0);
+        }
+
+        #status-bar.error {
+            background: rgba(244, 67, 54, 0.9);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-group input,
+        .input-group select {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="status-bar"></div>
+
+    <div class="container">
+        <header>
+            <h1>🎓 Tuteur Intelligent API</h1>
+            <p>Interface de test des modules - Phases 1 à 5</p>
+        </header>
+
+        <!-- Login Section -->
+        <div class="login-section">
+            <input type="text" id="username" placeholder="Nom d'utilisateur" value="testuser">
+            <input type="password" id="password" placeholder="Mot de passe" value="testpass123">
+            <button class="btn btn-primary" onclick="login()">🔐 Connexion</button>
+            <button class="btn btn-success" onclick="register()">📝 Inscription</button>
+            <span id="auth-status" style="margin-left: auto; opacity: 0.7;">Non connecté</span>
+        </div>
+
+        <div class="grid">
+
+            <!-- Dashboard Card -->
+            <div class="card">
+                <h2><span>📊</span> Tableau de Bord (Phase 1)</h2>
+                <button class="btn btn-primary" onclick="getDashboard()">Charger Dashboard</button>
+                <div id="dashboard-result" class="api-result">Cliquez pour charger...</div>
+            </div>
+
+            <!-- Curriculum Card -->
+            <div class="card">
+                <h2><span>📚</span> Programme Scolaire (Phase 2)</h2>
+                <button class="btn btn-primary" onclick="getCurriculumTree()">Voir Arborescence</button>
+                <div id="curriculum-result" class="api-result">Cliquez pour charger...</div>
+            </div>
+
+            <!-- Exercises Card -->
+            <div class="card">
+                <h2><span>✏️</span> Exercices (Phase 3)</h2>
+                <button class="btn btn-primary" onclick="getExercises()">Liste Exercices</button>
+                <button class="btn btn-success" onclick="getRecommended()">Recommandés</button>
+                <div id="exercises-container"></div>
+                <div id="exercises-result" class="api-result">Cliquez pour charger...</div>
+            </div>
+
+            <!-- Revisions Card -->
+            <div class="card">
+                <h2><span>🔄</span> Révisions Intelligentes (Phase 4)</h2>
+                <button class="btn btn-primary" onclick="getStats()">Mes Stats</button>
+                <button class="btn btn-success" onclick="generateRevision()">Générer Révision</button>
+                <div id="stats-container"></div>
+                <div id="revisions-result" class="api-result">Cliquez pour charger...</div>
+            </div>
+
+            <!-- Gamification Card -->
+            <div class="card">
+                <h2><span>🏆</span> Gamification (Phase 5)</h2>
+                <button class="btn btn-primary" onclick="getBadges()">Mes Badges</button>
+                <button class="btn btn-warning" onclick="getChallenges()">Défis</button>
+                <button class="btn btn-success" onclick="getLeaderboard()">Classement</button>
+                <div id="badges-container" class="badge-list" style="margin-top: 15px;"></div>
+                <div id="gamification-result" class="api-result">Cliquez pour charger...</div>
+            </div>
+
+            <!-- Leaderboard Card -->
+            <div class="card">
+                <h2><span>🥇</span> Classement</h2>
+                <div id="leaderboard-container"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let authToken = localStorage.getItem('authToken') || '';
+        const API_BASE = '/api/v1';
+
+        function showStatus(message, isError = false) {
+            const bar = document.getElementById('status-bar');
+            bar.textContent = message;
+            bar.className = isError ? 'show error' : 'show';
+            setTimeout(() => bar.className = '', 3000);
+        }
+
+        async function apiRequest(endpoint, method = 'GET', body = null, requiresAuth = true) {
+            const headers = {
+                'Content-Type': 'application/json',
+            };
+            if (requiresAuth && authToken) {
+                headers['Authorization'] = `Bearer ${authToken}`;
+            }
+
+            const options = { method, headers };
+            if (body) options.body = JSON.stringify(body);
+
+            try {
+                const response = await fetch(API_BASE + endpoint, options);
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || data.error || 'Erreur API');
+                }
+
+                return data;
+            } catch (error) {
+                showStatus(error.message, true);
+                throw error;
+            }
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showStatus('Veuillez remplir tous les champs', true);
+                return;
+            }
+
+            try {
+                // False => No auth header
+                const data = await apiRequest('/auth/login/', 'POST', { username, password }, false);
+                authToken = data.access;
+                localStorage.setItem('authToken', authToken);
+                document.getElementById('auth-status').textContent = `✓ Connecté: ${username}`;
+                showStatus('Connexion réussie!');
+            } catch (e) {
+                console.error(e);
+                showStatus(`Erreur de connexion: ${e.message}`, true);
+            }
+        }
+
+        async function register() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                showStatus('Veuillez remplir tous les champs', true);
+                return;
+            }
+
+            try {
+                // False => No auth header
+                await apiRequest('/students/', 'POST', {
+                    username,
+                    password,
+                    niveau_scolaire: 'intermediaire',
+                    classe_actuelle: 'CM2'
+                }, false);
+                showStatus('Inscription réussie! Connectez-vous maintenant.');
+            } catch (e) {
+                console.error(e);
+                let msg = e.message;
+                if (msg === 'Erreur API') msg = 'Vérifiez les données saisies (ex: utilisateur déjà existant)';
+                showStatus(`Erreur d'inscription: ${msg}`, true);
+            }
+        }
+
+        function logout() {
+            authToken = '';
+            localStorage.removeItem('authToken');
+            document.getElementById('auth-status').textContent = 'Non connecté';
+            showStatus('Déconnecté');
+        }
+
+        async function getDashboard() {
+            try {
+                const data = await apiRequest('/students/dashboard/');
+                document.getElementById('dashboard-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        async function getCurriculumTree() {
+            try {
+                const data = await apiRequest('/curriculum/tree/');
+                document.getElementById('curriculum-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        async function getExercises() {
+            try {
+                const data = await apiRequest('/exercises/');
+                document.getElementById('exercises-result').textContent = JSON.stringify(data, null, 2);
+
+                // Display first exercise interactively
+                if (data.length > 0) {
+                    displayExercise(data[0]);
+                }
+            } catch (e) { }
+        }
+
+        async function getRecommended() {
+            try {
+                const data = await apiRequest('/exercises/recommended/');
+                document.getElementById('exercises-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        function displayExercise(exercise) {
+            const container = document.getElementById('exercises-container');
+            let optionsHtml = '';
+
+            if (exercise.options && exercise.options.length) {
+                optionsHtml = exercise.options.map(opt =>
+                    `<button class="option-btn" onclick="submitAnswer(${exercise.id}, '${opt}', this)">${opt}</button>`
+                ).join('');
+            } else {
+                optionsHtml = `
+                    <input type="text" id="answer-${exercise.id}" placeholder="Votre réponse">
+                    <button class="btn btn-success" onclick="submitTextAnswer(${exercise.id})">Valider</button>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="exercise-card">
+                    <div class="question">${exercise.question}</div>
+                    <div class="options">${optionsHtml}</div>
+                    <div id="feedback-${exercise.id}" style="margin-top: 10px;"></div>
+                </div>
+            `;
+        }
+
+        async function submitAnswer(exerciseId, answer, btn) {
+            try {
+                const data = await apiRequest(`/exercises/${exerciseId}/submit/`, 'POST', { answer });
+
+                btn.classList.add(data.is_correct ? 'correct' : 'wrong');
+
+                document.getElementById(`feedback-${exerciseId}`).innerHTML = `
+                    <strong>${data.is_correct ? '✓ Correct!' : '✗ Incorrect'}</strong><br>
+                    ${data.feedback}<br>
+                    Points: +${data.points_earned}
+                `;
+
+                showStatus(data.is_correct ? 'Bravo!' : 'Dommage, réessayez!', !data.is_correct);
+            } catch (e) { }
+        }
+
+        async function submitTextAnswer(exerciseId) {
+            const answer = document.getElementById(`answer-${exerciseId}`).value;
+            await submitAnswer(exerciseId, answer, document.querySelector(`#answer-${exerciseId}`));
+        }
+
+        async function getStats() {
+            try {
+                const data = await apiRequest('/revisions/stats/');
+
+                document.getElementById('stats-container').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="value">${data.total_exercises}</div>
+                            <div class="label">Exercices</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="value">${data.correct_rate}%</div>
+                            <div class="label">Réussite</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="value">${data.total_points}</div>
+                            <div class="label">Points</div>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('revisions-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        async function generateRevision() {
+            try {
+                const data = await apiRequest('/revisions/generate/', 'POST', {});
+                document.getElementById('revisions-result').textContent = JSON.stringify(data, null, 2);
+                showStatus('Session de révision créée!');
+            } catch (e) { }
+        }
+
+        async function getBadges() {
+            try {
+                const data = await apiRequest('/gamification/badges/');
+
+                const container = document.getElementById('badges-container');
+                container.innerHTML = data.earned.map(b =>
+                    `<div class="badge-item ${b.rarity}">${b.icon} ${b.name}</div>`
+                ).join('') || '<span style="opacity:0.6">Aucun badge encore</span>';
+
+                document.getElementById('gamification-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        async function getChallenges() {
+            try {
+                const data = await apiRequest('/gamification/challenges/');
+                document.getElementById('gamification-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        async function getLeaderboard() {
+            try {
+                const data = await apiRequest('/gamification/leaderboard/');
+
+                const container = document.getElementById('leaderboard-container');
+                container.innerHTML = data.leaderboard.map((p, i) => {
+                    const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+                    return `
+                        <div class="leaderboard-item">
+                            <div class="rank ${rankClass}">#${p.rank}</div>
+                            <div style="flex:1">${p.username}</div>
+                            <div><strong>${p.points}</strong> pts</div>
+                        </div>
+                    `;
+                }).join('');
+
+                document.getElementById('gamification-result').textContent = JSON.stringify(data, null, 2);
+            } catch (e) { }
+        }
+
+        // Check auth on load
+        if (authToken) {
+            document.getElementById('auth-status').textContent = '✓ Token sauvegardé';
+        }
+    </script>
+</body>
+
+</html>

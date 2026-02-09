@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suzi - Ton assistant maths</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- MathJax for LaTeX rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="suzi-logo">
+                    <svg viewBox="0 0 100 100" width="40" height="40">
+                        <!-- Face -->
+                        <circle cx="50" cy="50" r="45" fill="#a78bfa" />
+                        <!-- Eyes -->
+                        <ellipse cx="35" cy="45" rx="8" ry="10" fill="#1e1b4b" />
+                        <ellipse cx="65" cy="45" rx="8" ry="10" fill="#1e1b4b" />
+                        <circle cx="37" cy="43" r="3" fill="white" />
+                        <circle cx="67" cy="43" r="3" fill="white" />
+                        <!-- Smile -->
+                        <path d="M 30 62 Q 50 80 70 62" stroke="#1e1b4b" stroke-width="4" fill="none"
+                            stroke-linecap="round" />
+                        <!-- Blush -->
+                        <circle cx="22" cy="58" r="6" fill="#f9a8d4" opacity="0.6" />
+                        <circle cx="78" cy="58" r="6" fill="#f9a8d4" opacity="0.6" />
+                    </svg>
+                </div>
+                <span class="logo-text">Suzi</span>
+            </div>
+
+            <button class="new-chat-btn" onclick="location.reload()">
+                <span>+</span> Nouvelle conversation
+            </button>
+
+            <div class="level-section">
+                <p class="section-title">Niveau scolaire</p>
+                <select id="classeSelect" class="level-select">
+                    <option value="">Auto-détection</option>
+                    <optgroup label="🌱 Découverte">
+                        <option value="CP">CP</option>
+                        <option value="CE1">CE1</option>
+                        <option value="CE2">CE2</option>
+                    </optgroup>
+                    <optgroup label="📐 Bases">
+                        <option value="CM1">CM1</option>
+                        <option value="CM2">CM2</option>
+                        <option value="6e">6ème</option>
+                    </optgroup>
+                    <optgroup label="🔢 Intermédiaire">
+                        <option value="5e">5ème</option>
+                        <option value="4e">4ème</option>
+                        <option value="3e">3ème</option>
+                    </optgroup>
+                    <optgroup label="🎓 Avancé">
+                        <option value="2nde">Seconde</option>
+                        <option value="1ere">Première</option>
+                        <option value="Terminale">Terminale</option>
+                    </optgroup>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main">
+            <div class="chat-container" id="chatContainer">
+                <!-- Welcome Screen -->
+                <div class="welcome" id="welcomeScreen">
+                    <div class="welcome-avatar">
+                        <svg viewBox="0 0 100 100" width="120" height="120">
+                            <circle cx="50" cy="50" r="45" fill="#a78bfa" />
+                            <ellipse cx="35" cy="45" rx="8" ry="10" fill="#1e1b4b" />
+                            <ellipse cx="65" cy="45" rx="8" ry="10" fill="#1e1b4b" />
+                            <circle cx="37" cy="43" r="3" fill="white" />
+                            <circle cx="67" cy="43" r="3" fill="white" />
+                            <path d="M 30 62 Q 50 80 70 62" stroke="#1e1b4b" stroke-width="4" fill="none"
+                                stroke-linecap="round" />
+                            <circle cx="22" cy="58" r="6" fill="#f9a8d4" opacity="0.6" />
+                            <circle cx="78" cy="58" r="6" fill="#f9a8d4" opacity="0.6" />
+                        </svg>
+                    </div>
+                    <h1>Salut ! Je suis Suzi 👋</h1>
+                    <p>Pose-moi une question de maths, je t'explique tout !</p>
+
+                    <div class="suggestions">
+                        <button class="suggestion" data-q="C'est quoi l'addition ?">C'est quoi l'addition ?</button>
+                        <button class="suggestion" data-q="Pourquoi 2 + 3 = 5 ?">Pourquoi 2 + 3 = 5 ?</button>
+                        <button class="suggestion" data-q="Donne-moi un exercice d'addition">Un exercice
+                            d'addition</button>
+                        <button class="suggestion" data-q="Comment faire une addition à retenue ?">Addition à
+                            retenue</button>
+                    </div>
+                </div>
+
+                <!-- Messages will be inserted here -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <form id="chatForm" class="input-form">
+                    <textarea id="questionInput" class="input-field" placeholder="Pose ta question de maths..." rows="1"
+                        autofocus></textarea>
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                    </button>
+                </form>
+                <p class="disclaimer">Suzi peut faire des erreurs. Vérifie les informations importantes.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const chatForm = document.getElementById('chatForm');
+        const questionInput = document.getElementById('questionInput');
+        const classeSelect = document.getElementById('classeSelect');
+        const welcomeScreen = document.getElementById('welcomeScreen');
+
+        // Redirection Suzi Kids (CP)
+        classeSelect.addEventListener('change', function () {
+            if (this.value === 'CP') {
+                window.location.href = '/cp/';
+            }
+        });
+
+        // Auto-resize textarea
+        questionInput.addEventListener('input', function () {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+        });
+
+        // Enter to submit (Shift+Enter for new line)
+        questionInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Handle suggestions
+        document.querySelectorAll('.suggestion').forEach(btn => {
+            btn.addEventListener('click', () => {
+                questionInput.value = btn.dataset.q;
+                chatForm.dispatchEvent(new Event('submit'));
+            });
+        });
+
+        // Handle form submit
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const question = questionInput.value.trim();
+            if (!question) return;
+
+            // Hide welcome screen
+            if (welcomeScreen) {
+                welcomeScreen.style.display = 'none';
+            }
+
+            // Add user message
+            addMessage(question, 'user');
+            questionInput.value = '';
+            questionInput.style.height = 'auto';
+
+            // Show loading
+            const loadingEl = addLoading();
+
+            try {
+                const response = await fetch('/ask/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        question: question,
+                        classe: classeSelect.value || null
+                    })
+                });
+
+                const data = await response.json();
+                loadingEl.remove();
+
+                if (data.success) {
+                    addMessage(data.reponse, 'bot', data.niveau);
+                } else {
+                    addMessage(data.reponse || data.error, 'bot');
+                }
+            } catch (error) {
+                loadingEl.remove();
+                addMessage("Erreur de connexion au serveur.", 'bot');
+            }
+        });
+
+        function addMessage(text, type, niveau = null) {
+            const div = document.createElement('div');
+            div.className = `message ${type}`;
+
+            const avatar = type === 'user' ? '👤' : `<svg viewBox="0 0 100 100" width="36" height="36"><circle cx="50" cy="50" r="45" fill="#a78bfa"/><ellipse cx="35" cy="45" rx="8" ry="10" fill="#1e1b4b"/><ellipse cx="65" cy="45" rx="8" ry="10" fill="#1e1b4b"/><circle cx="37" cy="43" r="3" fill="white"/><circle cx="67" cy="43" r="3" fill="white"/><path d="M 30 62 Q 50 80 70 62" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="58" r="6" fill="#f9a8d4" opacity="0.6"/><circle cx="78" cy="58" r="6" fill="#f9a8d4" opacity="0.6"/></svg>`;
+
+            // Renderer le markdown pour les réponses du bot
+            let formattedText;
+            if (type === 'bot') {
+                // Configurer marked pour un rendu sûr
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true,
+                    headerIds: false,
+                    mangle: false
+                });
+                formattedText = marked.parse(text);
+            } else {
+                // Pour les messages utilisateurs, juste remplacer les retours à la ligne
+                formattedText = text.replace(/\n/g, '<br>');
+            }
+
+            let niveauBadge = '';
+            if (niveau && type === 'bot') {
+                niveauBadge = `<span class="niveau-badge">${niveau}</span>`;
+            }
+
+            div.innerHTML = `
+                <div class="avatar">${avatar}</div>
+                <div class="content">
+                    ${niveauBadge}
+                    <div class="text">${formattedText}</div>
+                </div>
+            `;
+
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // Renderer les formules LaTeX avec MathJax si c'est un message bot
+            if (type === 'bot' && window.MathJax) {
+                MathJax.typesetPromise([div]).catch((err) => console.log('MathJax error:', err));
+            }
+        }
+
+        function addLoading() {
+            const div = document.createElement('div');
+            div.className = 'message bot loading';
+            div.innerHTML = `
+                <div class="avatar">
+                    <svg viewBox="0 0 100 100" width="36" height="36">
+                        <circle cx="50" cy="50" r="45" fill="#a78bfa"/>
+                        <ellipse cx="35" cy="45" rx="8" ry="10" fill="#1e1b4b"/>
+                        <ellipse cx="65" cy="45" rx="8" ry="10" fill="#1e1b4b"/>
+                        <circle cx="37" cy="43" r="3" fill="white"/>
+                        <circle cx="67" cy="43" r="3" fill="white"/>
+                        <path d="M 30 62 Q 50 80 70 62" stroke="#1e1b4b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <circle cx="22" cy="58" r="6" fill="#f9a8d4" opacity="0.6"/>
+                        <circle cx="78" cy="58" r="6" fill="#f9a8d4" opacity="0.6"/>
+                    </svg>
+                </div>
+                <div class="content">
+                    <div class="typing">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            `;
+            chatContainer.appendChild(div);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return div;
+        }
+    </script>
+</body>
+
+</html>
